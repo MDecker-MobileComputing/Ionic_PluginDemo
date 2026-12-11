@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Device } from '@capacitor/device';
 import { Clipboard } from '@capacitor/clipboard';
+
 import { ToastHelferService } from '../toast-helfer-service';
 
 
@@ -26,20 +27,21 @@ import { ToastHelferService } from '../toast-helfer-service';
   styleUrls: ['./seite2.page.scss'],
   standalone: false
 })
-export class Seite2Page implements OnInit {
+export class Seite2Page {
 
 
   /**
    * Member-Variable mit Status der Batterie (z.B. "80%"),
    * wird per Interpolation auf HTML-Seite angezeigt.
    */
-  public batterieStatus: string = "???";
+  public batterieStatus: string = "";
 
 
   /**
    * Constructor für *Dependency Injection*.
    */
-  constructor( private toastHelferService: ToastHelferService ) { }
+  constructor( private toastHelferService: ToastHelferService,
+               private changeDetectorRef: ChangeDetectorRef ) { }
 
 
   /**
@@ -57,7 +59,7 @@ export class Seite2Page implements OnInit {
       const batteryInfo = await Device.getBatteryInfo();
 
       const batteryLevel = batteryInfo.batteryLevel;
-      if (batteryLevel) {
+      if ( batteryLevel ) {
 
         const batterieLevelProzent = Math.round( batteryLevel * 100 );
         const batterieLadestatus   = batteryInfo.isCharging ? "lädt" : "lädt nicht";
@@ -69,7 +71,7 @@ export class Seite2Page implements OnInit {
         throw Error( "Batterie-Level nicht vorhanden." );
       }
     }
-    catch (ex) {
+    catch ( ex ) {
 
       console.log( "Exception bei Abfrage von Batteriestatus: " + ex );
 
@@ -77,15 +79,20 @@ export class Seite2Page implements OnInit {
 
       this.batterieStatus = "Nicht verfügbar";
     }
+    finally {
+
+      // Angular-Change-Detection anstoßen, damit Anzeige aktualisiert wird.
+      this.changeDetectorRef.markForCheck();
+    }
   }
 
 
   /**
-   * Implementierung für die einzige Methode im Interface `OnInit`.
+   * Lifecycle-Hook, der aufgerufen wird, wenn die Seite angezeigt wird.
    */
-  ngOnInit() {
+  async ionViewWillEnter() {
 
-      this.onButtonAktualisieren();
+    await this.onButtonAktualisieren();
   }
 
 
