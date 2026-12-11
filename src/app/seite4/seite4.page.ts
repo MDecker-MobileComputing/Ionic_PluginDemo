@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Contacts } from '@capacitor-community/contacts';
 import { ToastHelferService } from '../toast-helfer-service';
 
@@ -38,14 +38,14 @@ import { ToastHelferService } from '../toast-helfer-service';
 })
 export class Seite4Page {
 
-
   /** Array mit Anzeigetext für gefundene Kontakte, wird auf UI angezeigt. */
   public kontakteArray: string[] = [];
 
   /**
    * Constructor für *Dependency Injection*.
    */
-  constructor( private toastHelferService: ToastHelferService ) { }
+  constructor( private toastHelferService: ToastHelferService,
+               private changeDetectorRef : ChangeDetectorRef   ) { }
 
 
   /**
@@ -95,8 +95,12 @@ export class Seite4Page {
     catch ( ex ) {
 
       console.log( "Exception beim Auslesen von Adressbuch: " + ex );
-      this.toastHelferService.zeigeToast(
-        `Adressbuch kann nicht ausgelesen werden: ${ex}` );
+      this.toastHelferService.zeigeToast( "Fehler beim Auslesen des Adressbuchs." );
+    }
+    finally {
+
+      // Angular-Change-Detection anstoßen, damit Anzeige aktualisiert wird (weil Ionic/Angular inzwischen "zoneless" arbeitet)
+      this.changeDetectorRef.markForCheck();
     }
   }
 

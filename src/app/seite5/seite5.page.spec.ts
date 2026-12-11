@@ -42,7 +42,7 @@ describe('Seite5Page', () => {
 
     await component.onButtonAuslesen();
 
-    expect(takePhoto).toHaveBeenCalledWith({ quality: 90, editable: 'in-app' });
+    expect(takePhoto).toHaveBeenCalledWith({ quality: 90, editable: 'no' });
     expect(fetchPhoto).toHaveBeenCalledWith('http://localhost/photo');
     expect(component.bildBase64String).toBe('data:image/jpeg;base64,cGhvdG8=');
   });
