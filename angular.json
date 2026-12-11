@@ -38,6 +38,13 @@
             "scripts": []
           },
           "configurations": {
+            "github-pages": {
+              "baseHref": "https://mdecker-mobilecomputing.github.io/Ionic_PluginDemo/",
+              "outputPath": {
+                "base": "docs",
+                "browser": ""
+              }
+            },
             "production": {
               "budgets": [
                 {
