@@ -1,22 +1,21 @@
 <ion-app>
-  <ion-menu contentId="main-content">
-    <ion-header>
-      <ion-toolbar color="primary">
-        <ion-title>Plugin-Demo</ion-title>
-      </ion-toolbar>
-    </ion-header>
-    <ion-content>
-      <ion-list>
-        <ion-item routerLink="/home"   routerDirection="forward" (click)="menuSchliessen()" >Über die App</ion-item>
-        <ion-item routerLink="/seite2" routerDirection="forward" (click)="menuSchliessen()" >Batteriestatus</ion-item>
-        <ion-item routerLink="/seite3" routerDirection="forward" (click)="menuSchliessen()" >Netzwerkstatus</ion-item>
-        <ion-item routerLink="/seite4" routerDirection="forward" (click)="menuSchliessen()" >Adressbuch</ion-item>
-        <ion-item routerLink="/seite5" routerDirection="forward" (click)="menuSchliessen()" >Foto</ion-item>
-      </ion-list>
-    </ion-content>
-  </ion-menu>
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-content>
+        <ion-list id="inbox-list">
+          <ion-list-header>Plugin-Demo</ion-list-header>
 
-  <ion-router-outlet id="main-content"><!-- Wert von Attribut "id" muss wie von "contentID" von ion-menu sein -->
-  </ion-router-outlet>
-
+          @for (p of appPages; track p; let i = $index) {
+            <ion-menu-toggle auto-hide="false">
+              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
+                <ion-icon aria-hidden="true" slot="start" [ios]="p.icon + '-outline'" [md]="p.icon + '-sharp'"></ion-icon>
+                <ion-label>{{ p.title }}</ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          }
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
 </ion-app>

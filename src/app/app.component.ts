@@ -1,7 +1,4 @@
 import { Component } from '@angular/core';
-import { MenuController } from '@ionic/angular';
-
-
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
@@ -9,13 +6,11 @@ import { MenuController } from '@ionic/angular';
   standalone: false,
 })
 export class AppComponent {
-
-  constructor(private menuController: MenuController) {}
-
-
-  menuSchliessen() {
-
-    this.menuController.close();
-  }
-
+  protected readonly appPages = [
+    { title: 'Über die App'  , url: '/seite1', icon: 'information'   },
+    { title: 'Batteriestatus', url: '/seite2', icon: 'battery-half'  },
+    { title: 'Netzwerkstatus', url: '/seite3', icon: 'git-network'   },
+    { title: 'Adressbuch'    , url: '/seite4', icon: 'people-circle' },
+    { title: 'Foto'          , url: '/seite5', icon: 'camera'        }
+  ];
 }

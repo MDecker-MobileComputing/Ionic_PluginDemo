@@ -45,7 +45,7 @@ export class Seite4Page {
   /**
    * Constructor für *Dependency Injection*.
    */
-  constructor(private toastHelferService: ToastHelferService) { }
+  constructor( private toastHelferService: ToastHelferService ) { }
 
 
   /**
@@ -56,31 +56,35 @@ export class Seite4Page {
     try {
 
       const permissionStatus = await Contacts.requestPermissions();
-      if (permissionStatus.contacts !== "granted") {
+      if ( permissionStatus.contacts !== "granted" ) {
 
-        this.toastHelferService.zeigeToast("Fehlende Berechtigungen für Zugriff auf Adressbuch.");
+        this.toastHelferService.zeigeToast(
+          "Fehlende Berechtigungen für Zugriff auf Adressbuch." );
+
         return;
       }
 
       const ergebnisObj = await Contacts.getContacts({
         projection: { // Specify which fields should be retrieved.
-          name: true,
-          emails: true
-        }});
+                       name  : true,
+                       emails: true
+                    }
+        }
+      );
 
       const kontakteArray = ergebnisObj.contacts;
-      console.log(`Kontakte: ${kontakteArray}`);
+      console.log( `Kontakte: ${kontakteArray}` );
 
-      if (kontakteArray.length === 0) {
+      if ( kontakteArray.length === 0 ) {
 
-        this.toastHelferService.zeigeToast("Adressbuch ist leer.");
+        this.toastHelferService.zeigeToast( "Adressbuch ist leer." );
         return;
       }
 
       this.kontakteArray = [];
-      for (let kontakt of kontakteArray) {
+      for ( let kontakt of kontakteArray ) {
 
-        this.kontakteArray.push("" + kontakt.name?.display);
+        this.kontakteArray.push( "" + kontakt.name?.display );
 
         /*
         let id = kontakt.displayName;
@@ -88,10 +92,11 @@ export class Seite4Page {
         */
       }
     }
-    catch (ex) {
+    catch ( ex ) {
 
-      console.log("Exception beim Auslesen von Adressbuch: " + ex);
-      this.toastHelferService.zeigeToast(`Adressbuch kann nicht ausgelesen werden: ${ex}`);
+      console.log( "Exception beim Auslesen von Adressbuch: " + ex );
+      this.toastHelferService.zeigeToast(
+        `Adressbuch kann nicht ausgelesen werden: ${ex}` );
     }
   }
 

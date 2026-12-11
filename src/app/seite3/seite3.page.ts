@@ -17,9 +17,8 @@ import { Network } from '@capacitor/network';
 })
 export class Seite3Page implements OnInit {
 
-
   /**
-   * Member-Variable mit Status der Batterie (z.B. "wifi (verbunden)"),
+   * Member-Variable mit Status der Batterie (z.B. "wifi (verbunden)" ),
    * wird per Interpolation auf HTML-Seite angezeigt.
    */
   public netzwerkstatus : string = "???";
@@ -27,7 +26,7 @@ export class Seite3Page implements OnInit {
   /**
    * Constructor für *Dependency Injection*.
    */
-  constructor(private toastHelferService: ToastHelferService) { }
+  constructor( private toastHelferService: ToastHelferService ) { }
 
   /**
    * Event-Handler-Methode für Button "Aktualisieren".
@@ -39,7 +38,7 @@ export class Seite3Page implements OnInit {
     this.netzwerkstatus = status.connectionType;
     // mögliche Werte für Connection Type: 'wifi' | 'cellular' | 'none' | 'unknown';
 
-    if (status.connected) {
+    if ( status.connected ) {
 
       this.netzwerkstatus += " (verbunden)";
 

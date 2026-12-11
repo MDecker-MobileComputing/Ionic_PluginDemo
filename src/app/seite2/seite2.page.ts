@@ -39,7 +39,7 @@ export class Seite2Page implements OnInit {
   /**
    * Constructor für *Dependency Injection*.
    */
-  constructor(private toastHelferService: ToastHelferService) { }
+  constructor( private toastHelferService: ToastHelferService ) { }
 
 
   /**
@@ -66,14 +66,14 @@ export class Seite2Page implements OnInit {
 
       } else {
 
-        throw Error("Batterie-Level nicht vorhanden.");
+        throw Error( "Batterie-Level nicht vorhanden." );
       }
     }
     catch (ex) {
 
-      console.log("Exception bei Abfrage von Batteriestatus: " + ex);
+      console.log( "Exception bei Abfrage von Batteriestatus: " + ex );
 
-      this.toastHelferService.zeigeToast(`Batteriestatus nicht verfügbar.`);
+      this.toastHelferService.zeigeToast( `Batteriestatus nicht verfügbar.` );
 
       this.batterieStatus = "Nicht verfügbar";
     }
