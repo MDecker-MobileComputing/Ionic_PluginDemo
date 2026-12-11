@@ -41,7 +41,7 @@ export class Seite2Page {
    * Constructor für *Dependency Injection*.
    */
   constructor( private toastHelferService: ToastHelferService,
-               private changeDetectorRef: ChangeDetectorRef ) { }
+               private changeDetectorRef: ChangeDetectorRef    ) { }
 
 
   /**
@@ -81,7 +81,7 @@ export class Seite2Page {
     }
     finally {
 
-      // Angular-Change-Detection anstoßen, damit Anzeige aktualisiert wird.
+      // Angular-Change-Detection anstoßen, damit Anzeige aktualisiert wird (weil Ionic/Angular inzwischen "zoneless" arbeitet)
       this.changeDetectorRef.markForCheck();
     }
   }

@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { ToastHelferService } from '../toast-helfer-service';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Network } from '@capacitor/network';
 
 
@@ -15,18 +14,20 @@ import { Network } from '@capacitor/network';
   styleUrls: ['./seite3.page.scss'],
   standalone: false
 })
-export class Seite3Page implements OnInit {
+export class Seite3Page {
 
   /**
    * Member-Variable mit Status der Batterie (z.B. "wifi (verbunden)" ),
    * wird per Interpolation auf HTML-Seite angezeigt.
    */
-  public netzwerkstatus : string = "???";
+  public netzwerkstatus : string = "";
+
 
   /**
    * Constructor für *Dependency Injection*.
    */
-  constructor( private toastHelferService: ToastHelferService ) { }
+  constructor( private changeDetectorRef: ChangeDetectorRef ) { }
+
 
   /**
    * Event-Handler-Methode für Button "Aktualisieren".
@@ -46,14 +47,18 @@ export class Seite3Page implements OnInit {
 
       this.netzwerkstatus += " (nicht verbunden)";
     }
+
+    // Angular-Change-Detection anstoßen, damit Anzeige aktualisiert wird (weil Ionic/Angular inzwischen "zoneless" arbeitet)
+    this.changeDetectorRef.markForCheck();
   }
 
-  /**
-   * Implementierung für die einzige Methode im Interface `OnInit`.
-   */
-  ngOnInit() {
 
-    this.onButtonAktualisieren();
+  /**
+   * Lifecycle-Hook, der aufgerufen wird, wenn die Seite angezeigt wird.
+   */
+  async ionViewWillEnter() {
+
+    await this.onButtonAktualisieren();
   }
 
 }
