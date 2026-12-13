@@ -1,0 +1,3 @@
+import{vn as h}from"./main.js";var l=500;var R=(a,s,c,t)=>{if(!a.persisted||!s)return;let f=Date.now(),r=()=>{let o=c();if(s.value!==o){s.type===`password`?t(s.value):s.value=o;return}Date.now()-f<l&&h(r)};h(r)};export{R as t};
+//# debugId=10bea870-633d-5b5d-ae21-d1e163799a78
+//# sourceMappingURL=chunk-BmsBlmUg.js.map

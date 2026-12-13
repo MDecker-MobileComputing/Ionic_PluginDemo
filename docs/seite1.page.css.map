@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/seite1/seite1.page.scss"],
+  "sourcesContent": ["ul li + li {\r\n  margin-top: 0.75rem;\r\n}"],
+  "mappings": "AAAA,GAAA,EAAA,CAAA,GACE,WAAA",
+  "names": []
+}

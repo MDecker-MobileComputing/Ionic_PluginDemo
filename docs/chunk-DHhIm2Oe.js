@@ -1,0 +1,3 @@
+import{n as E}from"./chunk-D3LwQg-D.js";var t=class extends E{async checkPermissions(){throw this.unimplemented(`Not implemented on web.`)}async requestPermissions(){throw this.unimplemented(`Not implemented on web.`)}async getContact(){throw this.unimplemented(`Not implemented on web.`)}async getContacts(){throw this.unimplemented(`Not implemented on web.`)}async createContact(){throw this.unimplemented(`Not implemented on web.`)}async deleteContact(){throw this.unimplemented(`Not implemented on web.`)}async pickContact(){throw this.unimplemented(`Not implemented on web.`)}};export{t as ContactsWeb};
+//# debugId=664729c6-97ba-517f-acc8-ba95af47c4e4
+//# sourceMappingURL=chunk-DHhIm2Oe.js.map
