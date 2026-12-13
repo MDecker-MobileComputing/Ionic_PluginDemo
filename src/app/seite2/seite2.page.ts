@@ -40,8 +40,10 @@ export class Seite2Page {
   /**
    * Constructor für *Dependency Injection*.
    */
+
+
   constructor( private toastHelferService: ToastHelferService,
-               private changeDetectorRef: ChangeDetectorRef    ) { }
+               private changeDetectorRef : ChangeDetectorRef   ) { }
 
 
   /**
@@ -66,9 +68,10 @@ export class Seite2Page {
 
         this.batterieStatus = `${batterieLevelProzent} % (${batterieLadestatus})`;
 
-      } else {
-
-        throw Error( "Batterie-Level nicht vorhanden." );
+      } 
+      else { 
+        
+        throw Error( "Batterie-Level nicht vorhanden." ); 
       }
     }
     catch ( ex ) {
